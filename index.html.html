@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>KP CHANDRA FURNITURE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#111;
+color:white;
+}
+
+header{
+background:#000;
+padding:15px;
+text-align:center;
+border-bottom:2px solid gold;
+}
+
+.logo{
+font-size:28px;
+color:gold;
+font-weight:bold;
+}
+
+.tagline{
+font-size:14px;
+color:#ccc;
+}
+
+.slider{
+width:100%;
+height:250px;
+overflow:hidden;
+}
+
+.slider img{
+width:100%;
+height:250px;
+object-fit:cover;
+}
+
+nav{
+background:#222;
+text-align:center;
+padding:10px;
+}
+
+nav button{
+margin:5px;
+padding:10px;
+background:gold;
+border:none;
+cursor:pointer;
+}
+
+.search{
+text-align:center;
+margin:15px;
+}
+
+.search input{
+padding:10px;
+width:60%;
+}
+
+.gallery{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.card{
+margin:10px;
+}
+
+.card img{
+width:250px;
+height:300px;
+object-fit:cover;
+border-radius:10px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.card img:hover{
+transform:scale(1.1);
+}
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:black;
+justify-content:center;
+align-items:center;
+}
+
+.modal img{
+max-width:90%;
+max-height:90%;
+}
+
+.close{
+position:absolute;
+top:20px;
+right:30px;
+font-size:30px;
+cursor:pointer;
+}
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:white;
+padding:15px;
+border-radius:50%;
+text-decoration:none;
+}
+
+footer{
+text-align:center;
+padding:20px;
+background:#000;
+border-top:2px solid gold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<div class="logo">KP CHANDRA FURNITURE</div>
+<p class="tagline">Premium Wooden Design Collection</p>
+</header>
+
+<div class="slider">
+<img id="slide" src="img1.jpeg">
+</div>
+
+<nav>
+<button onclick="filter('all')">All</button>
+<button onclick="filter('door')">Door</button>
+<button onclick="filter('bed')">Bed</button>
+</nav>
+
+<div class="search">
+<input type="text" placeholder="Search design..." onkeyup="searchImg(this.value)">
+</div>
+
+<div class="gallery" id="gallery">
+
+<div class="card door"><img src="img1.jpeg" onclick="openImg(this.src)"></div>
+<div class="card door"><img src="img2.jpeg" onclick="openImg(this.src)"></div>
+<div class="card door"><img src="img3.jpeg" onclick="openImg(this.src)"></div>
+
+<div class="card bed"><img src="img4.jpeg" onclick="openImg(this.src)"></div>
+<div class="card bed"><img src="img5.jpeg" onclick="openImg(this.src)"></div>
+
+<div class="card door"><img src="img6.jpeg" onclick="openImg(this.src)"></div>
+<div class="card door"><img src="img7.jpeg" onclick="openImg(this.src)"></div>
+
+<div class="card bed"><img src="img8.jpeg" onclick="openImg(this.src)"></div>
+<div class="card bed"><img src="img9.jpeg" onclick="openImg(this.src)"></div>
+
+<div class="card door"><img src="img10.jpeg" onclick="openImg(this.src)"></div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+<span class="close" onclick="closeImg()">×</span>
+<img id="modalImg">
+</div>
+
+<!-- GOOGLE MAP -->
+<div style="padding:20px; text-align:center;">
+<h2>Our Shop Location</h2>
+
+<iframe 
+src="https://maps.google.com/maps?q=Khaira,Dabhara&t=&z=15&ie=UTF8&iwloc=&output=embed"
+width="90%" 
+height="300" 
+style="border:0; border-radius:10px;">
+</iframe>
+
+<br><br>
+
+<a href="https://maps.app.goo.gl/UtgKspiDssP4nDAE7" target="_blank"
+style="background:gold; padding:10px 20px; text-decoration:none; color:black; border-radius:5px;">
+📍 Get Directions
+</a>
+
+</div>
+
+<a class="whatsapp" href="https://wa.me/916261810270">W</a>
+
+<footer>
+<p>📍 Khaira, Dabhara</p>
+<p>📞 +91 62618 10270</p>
+<p>© KP CHANDRA FURNITURE</p>
+</footer>
+
+<script>
+
+let images=["img1.jpeg","img2.jpeg","img3.jpeg","img4.jpeg"];
+let i=0;
+setInterval(()=>{
+i=(i+1)%images.length;
+document.getElementById("slide").src=images[i];
+},2000);
+
+function openImg(src){
+document.getElementById("modal").style.display="flex";
+document.getElementById("modalImg").src=src;
+}
+
+function closeImg(){
+document.getElementById("modal").style.display="none";
+}
+
+function filter(type){
+let items=document.getElementsByClassName("card");
+for(let i=0;i<items.length;i++){
+if(type==="all" || items[i].classList.contains(type)){
+items[i].style.display="block";
+}else{
+items[i].style.display="none";
+}
+}
+}
+
+function searchImg(value){
+value=value.toLowerCase();
+let items=document.getElementsByClassName("card");
+
+for(let i=0;i<items.length;i++){
+let text=items[i].className.toLowerCase();
+if(text.includes(value)){
+items[i].style.display="block";
+}else{
+items[i].style.display="none";
+}
+}
+}
+
+</script>
+
+</body>
+</html>
